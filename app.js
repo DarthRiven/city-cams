@@ -14,6 +14,9 @@
   let tourSecs = load('tour', 180);
   let streak = 0;            // failures in a row; many means this device or network can't play YouTube
   const tv = () => body.classList.contains('tv');
+  const kind = c => (c && c.type) || 'yt';
+  const isYT = () => cur >= 0 && kind(CAMS[cur]) === 'yt';
+  let altTimer = 0, hls = null, hlsLoad = null;
 
   /* ---------- camera picker ---------- */
   function buildPicker() {
@@ -73,11 +76,12 @@
       events: {
         onReady: () => { player.mute(); if (pendingId) { player.loadVideoById(pendingId); armWatchdog(); } },
         onStateChange: onState,
-        onError: e => fail('error ' + e.data)
+        onError: e => { if (isYT()) fail('error ' + e.data); }
       }
     });
   };
   function onState(e) {
+    if (!isYT()) return;
     if (e.data === 1) {            // playing
       clearTimeout(watchdog);
       streak = 0;
@@ -95,6 +99,7 @@
   function armWatchdog() {
     clearTimeout(watchdog);
     watchdog = setTimeout(() => {
+      if (!isYT()) return;
       let st = -9; try { st = player.getPlayerState(); } catch (x) {}
       if (st === 1) return;
       if (st === 5 || st === -1 || st === 2) {
@@ -132,20 +137,92 @@
     $('place').textContent = c.place;
     $('city').textContent = c.city + ', ' + c.country;
     $('credit').innerHTML = '';
-    const a = document.createElement('a');
-    a.href = 'https://www.youtube.com/watch?v=' + c.id; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = 'Camera: ' + (c.channel || 'YouTube') + ' on YouTube';
+    const a = document.createElement(kind(c) === 'yt' || c.page ? 'a' : 'span');
+    if (kind(c) === 'yt') { a.href = 'https://www.youtube.com/watch?v=' + c.id; a.textContent = 'Camera: ' + (c.channel || 'YouTube') + ' on YouTube'; }
+    else { if (c.page) a.href = c.page; a.textContent = (kind(c) === 'img' ? 'Live photo, refreshed every few minutes: ' : 'Live stream: ') + c.by; }
+    if (a.href) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     $('credit').appendChild(a);
+    $('livel').textContent = kind(c) === 'img' ? 'Live photo' : 'Live';
     $('pick').value = String(i);
     document.title = c.place + ', ' + c.city + ' · Winter Windows';
     const u = new URL(location.href); u.searchParams.set('cam', c.id);
     history.replaceState(null, '', u.pathname + u.search + location.hash);
     store('last', c.id);
-    if (ytReady && player && player.loadVideoById) { player.loadVideoById(c.id); player.mute(); armWatchdog(); }
-    else pendingId = c.id;
+    if (kind(c) !== 'yt') showAlt(c);
+    else {
+      clearAlt();
+      if (ytReady && player && player.loadVideoById) { player.loadVideoById(c.id); player.mute(); armWatchdog(); }
+      else pendingId = c.id;
+    }
     weather(c);
     tick();
     resetTour();
+  }
+
+  /* ---------- cameras that are not on YouTube: live photos and direct streams ---------- */
+  function clearAlt() {
+    clearInterval(altTimer);
+    if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
+    $('alt').innerHTML = ''; $('alt').hidden = true; $('alt').className = '';
+    $('frame').classList.remove('off');
+  }
+  function altOK() { clearTimeout(watchdog); streak = 0; hideMsg(); $('stage').classList.remove('fade'); }
+  function showAlt(c) {
+    clearAlt();
+    clearTimeout(watchdog); pendingId = null;
+    try { if (player && player.stopVideo) player.stopVideo(); } catch (e) {}
+    $('frame').classList.add('off');
+    const box = $('alt'); box.hidden = false; box.className = kind(c) === 'img' ? 'photo' : '';
+    const me = cur;
+    if (kind(c) === 'img') {
+      let first = true;
+      const grab = () => {
+        const im = new Image();
+        im.referrerPolicy = 'no-referrer'; im.alt = c.place + ', ' + c.city; im.decoding = 'async';
+        im.onload = () => {
+          if (cur !== me) return;
+          box.appendChild(im);
+          requestAnimationFrame(() => im.classList.add('on'));
+          const old = box.querySelectorAll('img');
+          if (old.length > 1) setTimeout(() => { for (let k = 0; k < old.length - 1; k++) old[k].remove(); }, 1600);
+          if (first) { first = false; altOK(); }
+        };
+        im.onerror = () => { if (first && cur === me) fail('image'); };
+        im.src = c.src + (c.src.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 30000);
+      };
+      grab();
+      altTimer = setInterval(grab, (c.every || 60) * 1000);
+      watchdog = setTimeout(() => { if (first && cur === me) fail('image timeout'); }, 20000);
+    } else {
+      const v = document.createElement('video');
+      v.muted = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      box.appendChild(v);
+      v.addEventListener('playing', () => { if (cur === me) altOK(); });
+      v.addEventListener('error', () => { if (cur === me) fail('video'); });
+      const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+      if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = c.src; go(); }
+      else {
+        hlsLoad = hlsLoad || new Promise((ok, no) => {
+          const sc = document.createElement('script');
+          sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
+          sc.onload = ok; sc.onerror = no; document.head.appendChild(sc);
+        });
+        hlsLoad.then(() => {
+          if (cur !== me) return;
+          if (!window.Hls || !Hls.isSupported()) return fail('no hls');
+          hls = new Hls({ lowLatencyMode: false, backBufferLength: 30 });
+          hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal && cur === me) fail('hls ' + d.details); });
+          hls.loadSource(c.src); hls.attachMedia(v);
+          hls.on(Hls.Events.MANIFEST_PARSED, go);
+        }, () => { hlsLoad = null; if (cur === me) fail('no hls'); });
+      }
+      watchdog = setTimeout(() => {
+        if (cur !== me || !v.paused) return;
+        showMsg('Tap below to start this camera.', 'Start camera', () => { hideMsg(); go(); });
+        watchdog = setTimeout(() => { if (cur === me && v.paused) fail('stuck'); }, 20000);
+      }, 15000);
+    }
   }
 
   /* ---------- tour timer ---------- */
@@ -467,7 +544,8 @@
     $('start').hidden = true;
     if (withMusic) music.play();
     // the first tap also lets the cameras start with sound blocked, which iPhone needs
-    try { if (player && player.playVideo) player.playVideo(); } catch (e) {}
+    try { if (isYT() && player && player.playVideo) player.playVideo(); } catch (e) {}
+    const av = $('alt').querySelector('video'); if (av) av.play().catch(() => {});
     if (location.hash === '#tv') enterTV();
   }
   $('go').onclick = () => begin(true);

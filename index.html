@@ -13,11 +13,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307130f'/%3E%3Cpath d='M14 50V30l9-8 9 8v20zM32 50V22l10-9 10 9v28z' fill='%23f4efe6'/%3E%3Crect x='20' y='36' width='6' height='7' fill='%23f2b33d'/%3E%3Crect x='39' y='28' width='6' height='7' fill='%23f2b33d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div id="stage" aria-label="Live camera">
   <div id="frame"><div id="player"></div></div>
+  <div id="alt" hidden></div>
   <div id="veil"></div>
   <div id="msg" hidden></div>
 </div>
@@ -48,7 +49,7 @@
 
 <section id="card" aria-live="polite">
   <div class="where">
-    <p class="live"><i></i>Live<span id="tourleft"></span></p>
+    <p class="live"><i></i><span id="livel">Live</span><span id="tourleft"></span></p>
     <h1 id="place">Finding a camera…</h1>
     <p id="city"></p>
   </div>
@@ -87,7 +88,7 @@
 
 <div id="aboutp" class="sheet" hidden><div class="in">
   <h2>Winter Windows</h2>
-  <p>Live public webcams from old towns, Christmas markets and famous sights across the Northern Hemisphere. Each camera belongs to its owner and plays through YouTube's own player; tap a camera's credit line to open it on YouTube.</p>
+  <p>Live public webcams from old towns, Christmas markets and famous sights across the Northern Hemisphere. Each camera belongs to its owner. Most play through YouTube's own player. A few, mostly in Austria where public live video is rare, are live photos that refresh every few minutes or a direct live stream. Tap a camera's credit line to open its source.</p>
   <h3>Keys and remote</h3>
   <p>Left and Right change camera, R picks a random one, F or OK opens big picture, M or Play/Pause starts and stops the music, Esc or Back leaves big picture. In big picture, tap the picture to hide or show the controls.</p>
   <h3>Music</h3>
@@ -104,8 +105,8 @@
   <div class="row"><button id="go" class="pill main">Start with music</button><button id="goq" class="pill">Cameras only</button></div>
 </div></div>
 
-<script src="cams.js?v=7"></script>
-<script src="music.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="cams.js?v=8"></script>
+<script src="music.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

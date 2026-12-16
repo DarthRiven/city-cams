@@ -13,7 +13,14 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 #frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:opacity .6s}
 #frame iframe,#player{width:100%;height:100%;border:0;display:block;pointer-events:none}
 #frame.tap iframe{pointer-events:auto}
-#stage.fade #frame{opacity:0}
+#stage.fade #frame,#stage.fade #alt{opacity:0}
+#frame.off{visibility:hidden}
+#alt{position:absolute;inset:0;transition:opacity .6s;pointer-events:none}
+#alt img,#alt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#alt img{opacity:0;transition:opacity 1.5s}
+#alt img.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){#alt.photo{animation:drift 40s ease-in-out infinite alternate}}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-1.5%)}}
 #veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 18%,transparent 52%,rgba(0,0,0,.78))}
 #msg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 20px;text-align:center;max-width:min(90vw,460px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #msg button{margin-top:10px}
