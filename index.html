@@ -1,1 +1,110 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>City cams</title></head><body style="background:#0b1426;color:#fff;font:18px system-ui;display:grid;place-items:center;height:100vh;margin:0"><p>City cams is being built. Check back soon.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07130f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Winter Windows</title>
+<meta name="description" content="Live webcams of old towns, Christmas markets and famous sights across the Northern Hemisphere, with local time, weather and gentle Christmas music.">
+<meta property="og:title" content="Winter Windows">
+<meta property="og:description" content="Live cams of old towns and Christmas markets around the world, with local weather and gentle Christmas music.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307130f'/%3E%3Cpath d='M14 50V30l9-8 9 8v20zM32 50V22l10-9 10 9v28z' fill='%23f4efe6'/%3E%3Crect x='20' y='36' width='6' height='7' fill='%23f2b33d'/%3E%3Crect x='39' y='28' width='6' height='7' fill='%23f2b33d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" aria-label="Live camera">
+  <div id="frame"><div id="player"></div></div>
+  <div id="veil"></div>
+  <div id="msg" hidden></div>
+</div>
+
+<header id="top">
+  <a class="brand" href="./" aria-label="Winter Windows home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54V30l11-10 11 10v24zM30 54V24l13-12 13 12v30z" fill="currentColor"/><rect x="15" y="36" width="7" height="8" class="lit"/><rect x="39" y="28" width="7" height="8" class="lit"/><rect x="39" y="40" width="7" height="8" class="lit"/></svg>
+    <span>Winter Windows</span>
+  </a>
+  <div class="ctrls">
+    <label class="sel"><span class="sr">Choose a camera</span><select id="pick"></select></label>
+    <button id="prev" class="ib" title="Previous camera (Left arrow)" aria-label="Previous camera"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="shuf" class="ib" title="Random camera (R)" aria-label="Random camera"><svg viewBox="0 0 24 24"><path d="M3 7h4c5 0 6 10 11 10h3M3 17h4c2 0 3-1.5 4-3.5M14 9.5C15 8 16 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+    <button id="next" class="ib" title="Next camera (Right arrow)" aria-label="Next camera"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <label class="sel tour"><span class="sr">Tour timer</span><select id="tour">
+      <option value="0">Stay on this camera</option>
+      <option value="60">New camera every minute</option>
+      <option value="180">Every 3 minutes</option>
+      <option value="300">Every 5 minutes</option>
+      <option value="600">Every 10 minutes</option>
+      <option value="1800">Every 30 minutes</option>
+    </select></label>
+    <button id="share" class="ib" title="Share" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 11v8a2 2 0 002 2h10a2 2 0 002-2v-8"/></svg></button>
+    <button id="about" class="ib" title="About and credits" aria-label="About and credits"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+    <button id="big" class="pill" title="Big picture mode (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Big picture</span></button>
+  </div>
+</header>
+
+<section id="card" aria-live="polite">
+  <div class="where">
+    <p class="live"><i></i>Live<span id="tourleft"></span></p>
+    <h1 id="place">Finding a camera…</h1>
+    <p id="city"></p>
+  </div>
+  <div class="wx" id="wx">
+    <div class="w big"><svg id="wxicon" viewBox="0 0 48 48"></svg><b id="temp">--°</b><span id="cond"></span></div>
+    <div class="w"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b id="clock">--:--</b><span id="day"></span></div>
+    <div class="w"><svg viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/></svg><b id="feels">--°</b><span>feels like</span></div>
+    <div class="w"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/></svg><b id="hum">--%</b><span>humidity</span></div>
+    <div class="w"><svg viewBox="0 0 24 24" id="windsvg"><path d="M12 3v18M12 3l-4 5M12 3l4 5"/></svg><b id="wind">--</b><span id="windl">km/h wind</span></div>
+    <div class="w"><svg viewBox="0 0 24 24"><path d="M3 17h18M7 17a5 5 0 0110 0M12 4v3M4.9 8.9l2 2M19.1 8.9l-2 2"/></svg><b id="sun">--:--</b><span id="sunl">sunset</span></div>
+    <div class="w"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 01-.5-8A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/></svg><b id="cloud">--%</b><span>cloud</span></div>
+    <div class="w"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M8 5l-1-2M16 5l1-2"/></svg><b id="press">----</b><span>hPa</span></div>
+  </div>
+  <p class="credit" id="credit"></p>
+</section>
+
+<footer id="music" aria-label="Music player">
+  <button id="mplay" class="play" aria-label="Play music"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <div class="meta">
+    <p class="t" id="mtitle">Christmas music</p>
+    <p class="b" id="mby">Tap play to start</p>
+  </div>
+  <div class="prog"><span id="mpos">0:00</span><input id="mseek" type="range" min="0" max="1000" value="0" aria-label="Song position"><span id="mlen">0:00</span></div>
+  <div class="mbtns">
+    <button id="mprev" class="ib" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5L8 12l10 7z"/></svg></button>
+    <button id="mnext" class="ib" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l10 7-10 7z"/></svg></button>
+    <button id="mshuf" class="ib tg" aria-label="Shuffle songs" title="Shuffle songs"><svg viewBox="0 0 24 24"><path d="M3 7h4c5 0 6 10 11 10h3M3 17h4c2 0 3-1.5 4-3.5M14 9.5C15 8 16 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+    <button id="mloop" class="ib tg" aria-label="Loop mode" title="Loop"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 014-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 01-4 4H4"/></svg><em id="mloopn"></em></button>
+    <button id="mlist" class="ib" aria-label="Song list" title="Song list"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h8M19 15v6M19 15l3-1"/></svg></button>
+    <label class="vol"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><input id="mvol" type="range" min="0" max="100" value="70" aria-label="Music volume"></label>
+  </div>
+</footer>
+
+<div id="songs" class="sheet" hidden><div class="in"><h2>Songs</h2><ol id="songlist"></ol><button class="close pill" data-close>Close</button></div></div>
+
+<div id="aboutp" class="sheet" hidden><div class="in">
+  <h2>Winter Windows</h2>
+  <p>Live public webcams from old towns, Christmas markets and famous sights across the Northern Hemisphere. Each camera belongs to its owner and plays through YouTube's own player; tap a camera's credit line to open it on YouTube.</p>
+  <h3>Keys and remote</h3>
+  <p>Left and Right change camera, R picks a random one, F or OK opens big picture, M or Play/Pause starts and stops the music, Esc or Back leaves big picture.</p>
+  <h3>Music</h3>
+  <p>The music is made live in your browser by this page: gentle arrangements of public-domain carols (Silent Night, Carol of the Bells, What Child Is This, Deck the Halls, Jingle Bells, We Wish You a Merry Christmas) and original ambient pieces. Nothing is streamed or recorded, so it is free to play anywhere.</p>
+  <h3>Weather</h3>
+  <p>Current conditions come from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) and refresh every 10 minutes.</p>
+  <p class="stat" id="camstat"></p>
+  <button class="close pill" data-close>Close</button>
+</div></div>
+
+<div id="start" class="sheet start"><div class="in">
+  <h2>Winter Windows</h2>
+  <p>Live cameras from old towns and Christmas markets around the world, with gentle Christmas music.</p>
+  <div class="row"><button id="go" class="pill main">Start with music</button><button id="goq" class="pill">Cameras only</button></div>
+</div></div>
+
+<script src="cams.js"></script>
+<script src="music.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
