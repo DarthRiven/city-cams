@@ -111,15 +111,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   body:not(.tv) #big span{display:none}
   body:not(.tv) #stage{top:var(--toph,128px);bottom:auto;height:56.25vw}
   body:not(.tv) #veil{display:none}
-  body:not(.tv) #card{position:fixed;top:calc(var(--toph,128px) + 56.25vw);bottom:auto;left:0;right:0;padding:16px;flex-direction:column;align-items:stretch;gap:14px;text-shadow:none;max-height:calc(100% - var(--toph,128px) - 56.25vw - 150px);overflow:auto;pointer-events:auto}
+  body:not(.tv) #card{position:fixed;top:calc(var(--toph,128px) + 56.25vw);bottom:auto;left:0;right:0;padding:16px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:14px;text-shadow:none;max-height:calc(100% - var(--toph,128px) - 56.25vw - 150px);overflow:auto;pointer-events:auto}
   body:not(.tv) #place{font-size:30px}
-  body:not(.tv) .wx{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+  body:not(.tv) .wx{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:14px}
   body:not(.tv) .w.big{grid-column:1/-1;grid-row:auto;grid-template-columns:auto auto 1fr;grid-template-rows:auto;justify-items:start;text-align:left;column-gap:12px;border-right:0;padding-right:0}
   body:not(.tv) #music{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px}
   body:not(.tv) .prog{grid-column:1/-1;order:3}
   body:not(.tv) .mbtns{gap:0}
   body:not(.tv) .vol{display:none}
 }
+@media (orientation:portrait) and (max-width:359px){body:not(.tv) .wx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1100px) and (orientation:landscape){
   .wx{grid-template-columns:auto repeat(4,minmax(0,auto));gap:8px 16px;padding:10px 14px}
   .tour select{max-width:170px}
