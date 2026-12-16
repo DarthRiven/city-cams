@@ -176,7 +176,7 @@
   function tick() {
     const c = CAMS[cur]; if (!c) return;
     const now = new Date();
-    $('clock').textContent = fmt(c.tz, { hour: '2-digit', minute: '2-digit' }).format(now);
+    $('clock').textContent = fmt(c.tz, { hour: 'numeric', minute: '2-digit' }).format(now);
     $('day').textContent = fmt(c.tz, { weekday: 'short', day: 'numeric', month: 'short' }).format(now);
     tourLabel();
   }
@@ -205,46 +205,76 @@
     snow: () => '<path d="' + cloudP + '" transform="translate(0 -6)"/><path d="M17 36v6M14.4 37.5l5.2 3M14.4 40.5l5.2-3M31 36v6M28.4 37.5l5.2 3M28.4 40.5l5.2-3"/>',
     storm: () => '<path d="' + cloudP + '" transform="translate(0 -6)"/><path d="M25 33l-4 6h6l-4 6"/>'
   };
+  // wttr.in (World Weather Online) codes, used only when Open-Meteo can't answer
+  const WWO = {};
+  [[113, 'Clear', 'clear'], [116, 'Partly cloudy', 'part'], [119, 'Cloudy', 'cloud'], [122, 'Overcast', 'cloud']].forEach(r => WWO[r[0]] = [r[1], r[2]]);
+  [143, 248, 260].forEach(k => WWO[k] = ['Fog', 'fog']);
+  [176, 263, 266, 293, 296, 299, 302, 305, 308, 353, 356, 359].forEach(k => WWO[k] = ['Rain', 'rain']);
+  [179, 182, 185, 281, 284, 311, 314, 317, 320, 350, 362, 365, 374, 377].forEach(k => WWO[k] = ['Sleet', 'sleet']);
+  [227, 230, 323, 326, 329, 332, 335, 338, 368, 371, 392, 395].forEach(k => WWO[k] = ['Snow', 'snow']);
+  [200, 386, 389].forEach(k => WWO[k] = ['Thunderstorm', 'storm']);
+
+  function fromOpenMeteo(d) {
+    const w = d.current || {}, dd = d.daily || {};
+    const m = WMO[w.weather_code] || ['', 'cloud'];
+    const hm = t => t ? t.slice(11, 16) : '';
+    return { label: m[0], icon: m[1], day: !!w.is_day, temp: w.temperature_2m, feels: w.apparent_temperature, hum: w.relative_humidity_2m,
+      cloud: w.cloud_cover, press: w.surface_pressure, wind: w.wind_speed_10m, dir: w.wind_direction_10m || 0, precip: w.precipitation,
+      rise: hm((dd.sunrise || [])[0]), set: hm((dd.sunset || [])[0]) };
+  }
+  function to24(t) { // "07:58 AM" -> "07:58"
+    const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t || ''); if (!m) return '';
+    let h = +m[1] % 12; if (/PM/i.test(m[3])) h += 12;
+    return String(h).padStart(2, '0') + ':' + m[2];
+  }
+  function fromWttr(d, c) {
+    const w = (d.current_condition || [])[0] || {}, a = (((d.weather || [])[0] || {}).astronomy || [])[0] || {};
+    const m = WWO[+w.weatherCode] || [((w.weatherDesc || [])[0] || {}).value || '', 'cloud'];
+    const rise = to24(a.sunrise), set = to24(a.sunset), now = localHM(c);
+    return { label: (m[0] || '').trim(), icon: m[1], day: rise && set ? now >= rise && now < set : true, temp: +w.temp_C, feels: +w.FeelsLikeC, hum: +w.humidity,
+      cloud: +w.cloudcover, press: +w.pressure, wind: +w.windspeedKmph, dir: +w.winddirDegree || 0, precip: +w.precipMM, rise, set };
+  }
+  function localHM(c) { return fmt(c.tz, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()); }
+  function getJSON(u) { return fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => j && j.error ? Promise.reject(j.reason) : j); }
+
   function weather(c) {
     const k = c.lat + ',' + c.lon, hit = wxCache[k];
-    if (hit && Date.now() - hit.t < 600000) return paintWx(c, hit.d);
-    clearWx();
-    const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
+    if (hit && Date.now() - hit.t < 600000) return paintWx(c, hit.w);
+    if (!hit) clearWx();
+    const om = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
       '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure' +
       '&daily=sunrise,sunset&timezone=auto&forecast_days=1&wind_speed_unit=kmh';
-    fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
-      wxCache[k] = { t: Date.now(), d };
-      if (CAMS[cur] === c) paintWx(c, d);
-    }).catch(() => { if (CAMS[cur] === c) $('cond').textContent = 'Weather unavailable'; });
+    const wt = 'https://wttr.in/' + c.lat + ',' + c.lon + '?format=j2';
+    getJSON(om).then(fromOpenMeteo)
+      .catch(() => getJSON(wt).then(d => fromWttr(d, c)))
+      .then(w => { wxCache[k] = { t: Date.now(), w }; if (CAMS[cur] === c) paintWx(c, w); })
+      .catch(() => { if (CAMS[cur] === c && !hit) $('cond').textContent = 'Weather unavailable'; });
   }
   function clearWx() {
     ['temp', 'feels'].forEach(id => $(id).textContent = '--°');
-    $('hum').textContent = '--%'; $('cloud').textContent = '--%'; $('wind').textContent = '--'; $('press').textContent = '----'; $('sun').textContent = '--:--';
+    $('hum').textContent = '--%'; $('cloud').textContent = '--%'; $('wind').textContent = '--'; $('press').textContent = '----'; $('sun').textContent = '--:--'; $('precip').textContent = '--';
     $('cond').textContent = ''; $('wxicon').innerHTML = '';
   }
   const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-  function paintWx(c, d) {
-    const w = d.current || {};
-    const m = WMO[w.weather_code] || ['', 'cloud'];
-    $('wxicon').innerHTML = ICON[m[1]](w.is_day);
-    $('temp').textContent = Math.round(w.temperature_2m) + '°C';
-    $('cond').textContent = m[0];
-    $('feels').textContent = Math.round(w.apparent_temperature) + '°C';
-    $('hum').textContent = Math.round(w.relative_humidity_2m) + '%';
-    $('cloud').textContent = Math.round(w.cloud_cover) + '%';
-    $('press').textContent = Math.round(w.surface_pressure);
-    const dir = w.wind_direction_10m || 0;
-    $('wind').textContent = Math.round(w.wind_speed_10m);
-    $('windl').textContent = 'km/h from ' + dirs[Math.round(dir / 45) % 8];
-    $('windsvg').style.transform = 'rotate(' + (dir + 180) + 'deg)';
-    // next sunrise or sunset, shown in the camera's local time (Open-Meteo returns local time strings)
-    const dd = d.daily || {};
-    const nowLocal = new Date(Date.now() + (d.utc_offset_seconds || 0) * 1000).toISOString().slice(0, 16);
-    const rise = (dd.sunrise || [])[0], set = (dd.sunset || [])[0];
-    let label = 'sunset', t = set;
-    if (rise && nowLocal < rise) { label = 'sunrise'; t = rise; }
-    else if (set && nowLocal >= set) { label = 'sunset'; t = set; }
-    $('sun').textContent = t ? t.slice(11, 16) : '--:--';
+  const r0 = v => isFinite(v) ? Math.round(v) : '--';
+  function paintWx(c, w) {
+    $('wxicon').innerHTML = (ICON[w.icon] || ICON.cloud)(w.day);
+    $('temp').textContent = r0(w.temp) + '°C';
+    $('cond').textContent = w.label;
+    $('feels').textContent = r0(w.feels) + '°C';
+    $('hum').textContent = r0(w.hum) + '%';
+    $('cloud').textContent = r0(w.cloud) + '%';
+    $('press').textContent = r0(w.press);
+    $('precip').textContent = isFinite(w.precip) ? (+w.precip).toFixed(1) : '--';
+    $('wind').textContent = r0(w.wind);
+    $('windl').textContent = 'km/h from ' + dirs[Math.round(w.dir / 45) % 8];
+    $('windsvg').style.transform = 'rotate(' + (w.dir + 180) + 'deg)';
+    // the next sunrise or sunset, in the camera's local time
+    const now = localHM(c);
+    let label = 'sunset', t = w.set;
+    if (w.rise && now < w.rise) { label = 'sunrise'; t = w.rise; }
+    else if (w.set && now >= w.set) { label = 'sunset'; t = w.set; }
+    $('sun').textContent = t || '--:--';
     $('sunl').textContent = label;
   }
   setInterval(() => { const c = CAMS[cur]; if (c) weather(c); }, 600000);
