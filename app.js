@@ -89,7 +89,7 @@
       $('frame').classList.remove('tap');
       $('stage').classList.remove('fade');
       // a replay rather than a live stream: skip it
-      setTimeout(() => { try { const d = player.getVideoData(); if (d && d.isLive === false && cur >= 0) fail('not live'); } catch (x) {} }, 2500);
+      setTimeout(() => { try { const d = player.getVideoData(); if (d && d.isLive === false && isYT()) fail('not live'); } catch (x) {} }, 2500);
     } else if (e.data === 0) {     // ended: stream went offline
       fail('ended');
     } else if (e.data === 5 || e.data === -1) {
@@ -107,7 +107,7 @@
         $('frame').classList.add('tap');
         $('stage').classList.remove('fade');
         showMsg('Tap the picture to start this camera.', 'Try another camera', randomCam);
-        watchdog = setTimeout(() => { try { if (player.getPlayerState() !== 1) fail('stuck'); } catch (x) {} }, 20000);
+        watchdog = setTimeout(() => { try { if (isYT() && player.getPlayerState() !== 1) fail('stuck'); } catch (x) {} }, 20000);
       } else fail('buffering');
     }, 22000);
   }
