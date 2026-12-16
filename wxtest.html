@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>wx test</title><pre id="o">running</pre><script>
+const o=document.getElementById('o');const log=s=>o.textContent+='\n'+s;
+const urls={om:'https://api.open-meteo.com/v1/forecast?latitude=47.44&longitude=11.26&current=temperature_2m',
+wttr2:'https://wttr.in/47.44,11.26?format=j2',wttr1:'https://wttr.in/47.44,11.26?format=j1',
+metno:'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=47.44&lon=11.26'};
+for(const [k,u] of Object.entries(urls)){const t=Date.now();fetch(u).then(r=>r.text().then(x=>log(k+' '+r.status+' '+(Date.now()-t)+'ms '+x.slice(0,80)))).catch(e=>log(k+' ERR '+e+' '+(Date.now()-t)+'ms'));}
+</script>
