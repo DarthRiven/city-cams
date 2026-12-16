@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><title>one</title>
+<body style="background:#111;color:#eee;font:14px monospace">
+<div id=p></div><pre id=o></pre><img id=t width=480>
+<script>
+var id=new URLSearchParams(location.search).get('v');
+document.getElementById('t').src='https://i.ytimg.com/vi/'+id+'/hqdefault_live.jpg';
+function log(s){document.getElementById('o').textContent+=s+'\n'}
+var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
+function onYouTubeIframeAPIReady(){var p=new YT.Player('p',{width:640,height:360,videoId:id,playerVars:{autoplay:1,mute:1,playsinline:1},
+events:{onReady:function(e){e.target.mute();e.target.playVideo();log('ready')},
+onStateChange:function(e){log('state '+e.data+' q='+p.getPlaybackQuality()+' live='+(p.getVideoData()||{}).isLive)},
+onError:function(e){log('ERR '+e.data)}}})}
+</script>
