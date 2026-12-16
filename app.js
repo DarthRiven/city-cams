@@ -30,7 +30,6 @@
       byCountry[country].sort((a, b) => (a.city + a.place).localeCompare(b.city + b.place)).forEach(c => {
         const o = document.createElement('option');
         o.value = c.idx; o.textContent = c.place + ' · ' + c.city;
-        if (bad.has(c.idx)) o.disabled = true;
         g.appendChild(o);
       });
       sel.appendChild(g);
@@ -120,7 +119,6 @@
     bad.add(cur);
     try { const b = load('bad', {}); b[CAMS[cur].id] = Date.now(); store('bad', b); } catch (x) {}
     updateStat();
-    const opt = $('pick').querySelector('option[value="' + cur + '"]'); if (opt) opt.disabled = true;
     showMsg('This camera is offline right now. Switching to another…');
     setTimeout(() => show(randomIndex(), false), 1200);
   }
@@ -234,6 +232,13 @@
     return { label: (m[0] || '').trim(), icon: m[1], day: rise && set ? now >= rise && now < set : true, temp: +w.temp_C, feels: +w.FeelsLikeC, hum: +w.humidity,
       cloud: +w.cloudcover, press: +w.pressure, wind: +w.windspeedKmph, dir: +w.winddirDegree || 0, precip: +w.precipMM, rise, set };
   }
+  // "16:20" -> the same 12- or 24-hour style the clock uses on this device
+  const h12 = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hour12;
+  function hm12(t) {
+    if (!h12) return t;
+    let h = +t.slice(0, 2); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+    return h + ':' + t.slice(3, 5) + ' ' + ap;
+  }
   function localHM(c) { return fmt(c.tz, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()); }
   function getJSON(u) { return fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => j && j.error ? Promise.reject(j.reason) : j); }
 
@@ -272,9 +277,9 @@
     // the next sunrise or sunset, in the camera's local time
     const now = localHM(c);
     let label = 'sunset', t = w.set;
-    if (w.rise && now < w.rise) { label = 'sunrise'; t = w.rise; }
-    else if (w.set && now >= w.set) { label = 'sunset'; t = w.set; }
-    $('sun').textContent = t || '--:--';
+    // before sunrise or after sunset, show sunrise (tomorrow's is within a minute or two of today's)
+    if (w.rise && (now < w.rise || (w.set && now >= w.set))) { label = 'sunrise'; t = w.rise; }
+    $('sun').textContent = t ? hm12(t) : '--:--';
     $('sunl').textContent = label;
   }
   setInterval(() => { const c = CAMS[cur]; if (c) weather(c); }, 600000);
@@ -446,9 +451,9 @@
   $('go').onclick = () => begin(true);
   $('goq').onclick = () => begin(false);
 
-  // forget cameras that failed more than 6 hours ago
+  // forget cameras that failed more than 2 hours ago
   const old = load('bad', {}); const fresh = {};
-  Object.keys(old).forEach(id => { if (Date.now() - old[id] < 6 * 3600e3) fresh[id] = old[id]; });
+  Object.keys(old).forEach(id => { if (Date.now() - old[id] < 2 * 3600e3) fresh[id] = old[id]; });
   store('bad', fresh);
   CAMS.forEach(c => { if (fresh[c.id]) bad.add(c.idx); });
   if (bad.size > CAMS.length - 5) bad.clear();
