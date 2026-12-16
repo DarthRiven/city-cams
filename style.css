@@ -140,8 +140,8 @@ body.tv #veil{background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent 1
 body.tv #top{justify-content:flex-end;padding:calc(40 * var(--u)) calc(56 * var(--u)) 0;background:none}
 body.tv .brand,body.tv #share,body.tv #about,body.tv #big span{display:none}
 body.tv .ctrls{gap:calc(12 * var(--u));flex-wrap:nowrap}
-body.tv .ib,body.tv .pill{height:calc(64 * var(--u));min-width:calc(64 * var(--u));border-radius:calc(16 * var(--u));background:rgba(7,19,15,.62)}
-body.tv .ib svg,body.tv .pill svg{width:calc(30 * var(--u));height:calc(30 * var(--u))}
+body.tv #top .ib,body.tv #top .pill{height:calc(64 * var(--u));min-width:calc(64 * var(--u));border-radius:calc(16 * var(--u));background:rgba(7,19,15,.62)}
+body.tv #top .ib svg,body.tv #top .pill svg{width:calc(30 * var(--u));height:calc(30 * var(--u))}
 body.tv .sel select{height:calc(64 * var(--u));font-size:calc(24 * var(--u));border-radius:calc(16 * var(--u));padding:0 calc(48 * var(--u)) 0 calc(20 * var(--u));background-size:calc(22 * var(--u));background-position:right calc(16 * var(--u)) center;max-width:calc(560 * var(--u));background-color:rgba(7,19,15,.62)}
 body.tv .tour select{max-width:calc(300 * var(--u))}
 body.tv #big{padding:0}
