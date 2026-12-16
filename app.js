@@ -336,12 +336,31 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAwake(); });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && tv() && !matchMedia('(display-mode: standalone)').matches) { /* stay in tv layout, user may want it windowed */ } layout(); });
   $('big').onclick = () => tv() ? exitTV() : enterTV();
+  // controls show on a tap, a key or mouse movement, and hide on a tap or after 8 seconds with no input
+  let quietUntil = 0;
   function poke() {
     body.classList.remove('idle');
     clearTimeout(idleT);
-    if (tv()) idleT = setTimeout(() => { if (!document.querySelector('.sheet:not([hidden])') && !$('top').contains(document.activeElement)) body.classList.add('idle'); }, 4500);
+    if (tv()) idleT = setTimeout(hideUI, 8000);
   }
-  ['mousemove', 'pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, poke, { passive: true }));
+  function hideUI() {
+    if (document.querySelector('.sheet:not([hidden])') || $('top').contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return poke();
+    clearTimeout(idleT);
+    body.classList.add('idle');
+    if (document.activeElement && document.activeElement !== body) document.activeElement.blur();
+  }
+  document.addEventListener('keydown', e => {
+    // with the controls hidden, Left and Right change camera without bringing the controls back
+    const was = body.classList.contains('idle'), k = e.key || '';
+    setTimeout(() => { if (!(was && /^(ArrowLeft|ArrowRight|ChannelUp|ChannelDown|MediaTrackNext|MediaTrackPrevious|r|R|m|M|MediaPlayPause| )$/.test(k))) poke(); }, 0);
+  }, { passive: true });
+  document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && Date.now() > quietUntil && tv()) poke(); }, { passive: true });
+  document.addEventListener('click', e => {
+    if (!tv() || document.querySelector('.sheet:not([hidden])')) return;
+    if (e.target.closest('#top, #music, #msg, a, button, select, input')) { poke(); return; }
+    if (body.classList.contains('idle')) poke();
+    else { hideUI(); quietUntil = Date.now() + 1500; }
+  });
 
   /* ---------- keys and TV remotes ---------- */
   document.addEventListener('keydown', e => {
@@ -369,6 +388,9 @@
 
   /* ---------- video sizing: fill the screen on TV, fit width on phone ---------- */
   function layout() {
+    // big picture is drawn for 1920x1080 (1080x1920 upright) and scaled to the screen
+    const port = innerHeight > innerWidth;
+    body.style.setProperty('--u', Math.min(innerWidth / (port ? 1080 : 1920), innerHeight / (port ? 1920 : 1080)) + 'px');
     const top = $('top').offsetHeight;
     document.documentElement.style.setProperty('--toph', top + 'px');
     const st = $('stage').getBoundingClientRect();
