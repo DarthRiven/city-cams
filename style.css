@@ -197,3 +197,12 @@ body.tv #msg{font-size:calc(24 * var(--u));max-width:calc(760 * var(--u));paddin
 /* full screen button: shows the icon for what a tap will do */
 #fs .i-off,body.fs #fs .i-on{display:none}
 body.fs #fs .i-off{display:block}
+
+/* full screen help for iPhone */
+.steps{padding-left:22px;margin:8px 0 14px;line-height:1.45}
+.steps li{margin:6px 0}
+/* keep big picture clear of the notch and home bar when opened from the Home Screen */
+body.tv #top{padding-top:max(calc(40 * var(--u)),env(safe-area-inset-top));padding-right:max(calc(56 * var(--u)),env(safe-area-inset-right))}
+body.tv #card{left:max(calc(56 * var(--u)),env(safe-area-inset-left));bottom:max(calc(56 * var(--u)),env(safe-area-inset-bottom))}
+body.tv #music{right:max(calc(56 * var(--u)),env(safe-area-inset-right));bottom:max(calc(56 * var(--u)),env(safe-area-inset-bottom))}
+@media (orientation:portrait){body.tv #card{right:max(calc(56 * var(--u)),env(safe-area-inset-right));bottom:max(calc(150 * var(--u)),calc(env(safe-area-inset-bottom) + 94 * var(--u)))}body.tv #music{right:auto;bottom:max(calc(40 * var(--u)),env(safe-area-inset-bottom))}}

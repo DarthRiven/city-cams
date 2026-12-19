@@ -416,10 +416,15 @@
   /* full screen on its own: hides the browser's bars, keeps the current layout */
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   const canFS = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const asApp = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  if (asApp && !canFS) $('fs').hidden = true;   // opened from the Home Screen: already full screen
+  if (asApp) body.classList.add('app');
   $('fs').onclick = () => {
     if (!canFS) {
-      // in-app browsers (and iPhone Safari) do not allow pages to go full screen
-      showMsg("This browser doesn't let pages go full screen. Open the page in Chrome, or on iPhone tap Share and Add to Home Screen.", 'OK', hideMsg);
+      // iPhone Safari and in-app browsers do not let pages go full screen; a Home Screen web app does
+      if (isIOS) { openSheet('iosfs'); return; }
+      showMsg("This browser doesn't let pages go full screen. Open the page in Chrome instead.", 'OK', hideMsg);
       return;
     }
     const el = document.documentElement;
