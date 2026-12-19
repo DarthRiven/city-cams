@@ -68,11 +68,19 @@
   /* ---------- YouTube player ---------- */
   window.onYouTubeIframeAPIReady = () => {
     ytReady = true;
+    // Build the player frame ourselves so it always tells YouTube which site it is on.
+    // YouTube refuses embeds that arrive with no referrer (error 153), which some
+    // Home Screen and in-app browsers drop unless the frame asks for it.
+    const ifr = document.createElement('iframe');
+    ifr.id = 'player';
+    ifr.title = 'Live camera';
+    ifr.allow = 'autoplay; encrypted-media; picture-in-picture';
+    ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+    ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    const pv = { enablejsapi: 1, autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, iv_load_policy: 3, modestbranding: 1, disablekb: 1, fs: 0, cc_load_policy: 0, origin: location.origin, widget_referrer: location.origin + location.pathname };
+    ifr.src = 'https://www.youtube-nocookie.com/embed/' + (pendingId || '') + '?' + new URLSearchParams(pv);
+    $('player').replaceWith(ifr);
     player = new YT.Player('player', {
-      width: '100%', height: '100%',
-      videoId: pendingId || undefined,
-      host: 'https://www.youtube-nocookie.com',
-      playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, iv_load_policy: 3, modestbranding: 1, disablekb: 1, fs: 0, cc_load_policy: 0, origin: location.origin },
       events: {
         onReady: () => { player.mute(); if (pendingId) { player.loadVideoById(pendingId); armWatchdog(); } },
         onStateChange: onState,
