@@ -52,7 +52,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 #tourleft{font-weight:500;color:var(--dim);margin-left:6px}
 #place{font-size:clamp(30px,4.4vw,56px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
 #city{margin:6px 0 0;font-size:clamp(17px,1.8vw,24px);color:var(--snow);opacity:.9}
-.wx{display:grid;grid-template-columns:auto repeat(4,minmax(0,auto));gap:10px 22px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-shadow:none}
+.wx{display:grid;grid-template-columns:auto repeat(4,minmax(0,auto));gap:10px 22px;background:rgba(7,19,15,.34);border:1px solid var(--line);border-radius:18px;padding:14px 18px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);text-shadow:0 1px 8px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
 .w{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center}
 .w svg{grid-row:span 2;width:22px;height:22px;color:var(--gold)}
 .w b{font-size:19px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -153,7 +153,7 @@ body.tv .sel select{height:calc(64 * var(--u));font-size:calc(24 * var(--u));bor
 body.tv .tour select{max-width:calc(300 * var(--u))}
 body.tv #big{padding:0}
 /* the info box: one compact lower-third panel, always shown */
-body.tv #card{left:calc(56 * var(--u));right:auto;bottom:calc(56 * var(--u));max-width:calc(1180 * var(--u));display:block;background:rgba(7,19,15,.66);border:1px solid var(--line);border-radius:calc(28 * var(--u));padding:calc(28 * var(--u)) calc(36 * var(--u)) calc(26 * var(--u));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-shadow:none}
+body.tv #card{left:calc(56 * var(--u));right:auto;bottom:calc(56 * var(--u));max-width:calc(1180 * var(--u));display:block;background:rgba(7,19,15,.34);border:1px solid var(--line);border-radius:calc(28 * var(--u));padding:calc(28 * var(--u)) calc(36 * var(--u)) calc(26 * var(--u));backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);text-shadow:0 1px 8px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
 body.tv .where{max-width:none}
 body.tv .live{font-size:calc(20 * var(--u));margin-bottom:calc(6 * var(--u))}
 body.tv .live i{width:calc(12 * var(--u));height:calc(12 * var(--u))}
@@ -188,3 +188,7 @@ body.tv #msg{font-size:calc(24 * var(--u));max-width:calc(760 * var(--u));paddin
   body.tv .w.big{flex-basis:100%;border-right:0}
   body.tv #music{left:50%;right:auto;transform:translateX(-50%);bottom:calc(40 * var(--u))}
 }
+
+/* full screen button: shows the icon for what a tap will do */
+#fs .i-off,body.fs #fs .i-on{display:none}
+body.fs #fs .i-off{display:block}

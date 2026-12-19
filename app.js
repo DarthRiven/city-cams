@@ -413,6 +413,20 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAwake(); });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && tv() && !matchMedia('(display-mode: standalone)').matches) { /* stay in tv layout, user may want it windowed */ } layout(); });
   $('big').onclick = () => tv() ? exitTV() : enterTV();
+  /* full screen on its own: hides the browser's bars, keeps the current layout */
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) $('fs').hidden = true;
+  $('fs').onclick = () => {
+    const el = document.documentElement;
+    try {
+      if (fsEl()) { if (document.exitFullscreen) document.exitFullscreen(); else document.webkitExitFullscreen(); }
+      else if (el.requestFullscreen) el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } catch (e) {}
+  };
+  const fsIcon = () => { const on = !!fsEl(); body.classList.toggle('fs', on); const t = on ? 'Leave full screen' : 'Full screen'; $('fs').title = t; $('fs').setAttribute('aria-label', t); };
+  document.addEventListener('fullscreenchange', fsIcon);
+  document.addEventListener('webkitfullscreenchange', () => { fsIcon(); layout(); });
   // controls show on a tap, a key or mouse movement, and hide on a tap or after 8 seconds with no input
   let quietUntil = 0;
   function poke() {
