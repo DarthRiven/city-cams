@@ -420,6 +420,16 @@
   const asApp = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
   if (asApp && !canFS) $('fs').hidden = true;   // opened from the Home Screen: already full screen
   if (asApp) body.classList.add('app');
+  // iOS 26 Home Screen web apps can leave video stuck after the app is reopened (a WebKit bug).
+  // Starting the page afresh when it comes back to the foreground gets the cameras playing again.
+  if (asApp) {
+    let hiddenAt = 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) hiddenAt = Date.now();
+      else if (hiddenAt && Date.now() - hiddenAt > 3000) location.reload();
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  }
   $('fs').onclick = () => {
     if (!canFS) {
       // iPhone Safari and in-app browsers do not let pages go full screen; a Home Screen web app does
