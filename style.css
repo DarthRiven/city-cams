@@ -230,8 +230,9 @@ body.tv #music{right:max(calc(56 * var(--u)),env(safe-area-inset-right));bottom:
   body:not(.tv) .w.big span{white-space:normal}
   body:not(.tv) .credit{font-size:10px;flex-basis:auto;line-height:1.3}
   /* the drawer tab on the box's right edge */
-  #drawer{display:grid;place-items:center;position:absolute;top:50%;left:100%;width:22px;height:52px;margin:-26px 0 0 1px;padding:0;border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;background:rgba(7,19,15,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:var(--snow);cursor:pointer;pointer-events:auto;transition:opacity .4s}
-  #drawer svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+  #drawer{display:grid;place-items:center;position:absolute;top:50%;left:100%;width:40px;height:84px;margin:-42px 0 0 1px;padding:0;border:1px solid var(--line);border-left:0;border-radius:0 14px 14px 0;background:rgba(7,19,15,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:var(--snow);cursor:pointer;pointer-events:auto;transition:opacity .4s}
+  #drawer svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+  #drawer::after{content:'';position:absolute;inset:-10px -14px -10px -4px}
   body.infohide #drawer svg{transform:rotate(180deg)}
   #drawer:hover{color:var(--gold)}
 }
@@ -262,8 +263,8 @@ body.tv #music{right:max(calc(56 * var(--u)),env(safe-area-inset-right));bottom:
   body.tv .w.big svg{width:calc(46 * var(--u));height:calc(46 * var(--u))}
   body.tv .w.big b{font-size:calc(38 * var(--u))}
   body.tv .w.big span{white-space:normal}
-  body.tv #drawer{width:calc(34 * var(--u));height:calc(76 * var(--u));margin-top:calc(-38 * var(--u));border-radius:0 calc(14 * var(--u)) calc(14 * var(--u)) 0}
-  body.tv #drawer svg{width:calc(20 * var(--u));height:calc(20 * var(--u))}
+  body.tv #drawer{width:max(40px,calc(48 * var(--u)));height:max(84px,calc(100 * var(--u)));margin-top:min(-42px,calc(-50 * var(--u)));border-radius:0 calc(16 * var(--u)) calc(16 * var(--u)) 0}
+  body.tv #drawer svg{width:max(24px,calc(28 * var(--u)));height:max(24px,calc(28 * var(--u)))}
   body.tv.idle:not(.infohide) #drawer{opacity:0;pointer-events:none}
 }
 @media (orientation:portrait){body.tv #drawer{display:none}}

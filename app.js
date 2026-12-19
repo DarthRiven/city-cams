@@ -19,7 +19,7 @@
   let altTimer = 0, hls = null, hlsLoad = null;
 
   /* ---------- camera picker ---------- */
-  const FLAGS = {Austria:'🇦🇹',Belgium:'🇧🇪',Canada:'🇨🇦',Croatia:'🇭🇷',Czechia:'🇨🇿',Estonia:'🇪🇪',Finland:'🇫🇮',France:'🇫🇷',Germany:'🇩🇪',Greece:'🇬🇷','Hong Kong':'🇭🇰',Hungary:'🇭🇺',Ireland:'🇮🇪',Israel:'🇮🇱',Italy:'🇮🇹',Japan:'🇯🇵',Netherlands:'🇳🇱',Norway:'🇳🇴',Poland:'🇵🇱',Portugal:'🇵🇹',Romania:'🇷🇴',Slovenia:'🇸🇮','South Korea':'🇰🇷',Spain:'🇪🇸',Sweden:'🇸🇪',Switzerland:'🇨🇭',Taiwan:'🇹🇼','United Kingdom':'🇬🇧','United States':'🇺🇸'};
+  const FLAGS = {Austria:'🇦🇹',Belgium:'🇧🇪',Canada:'🇨🇦',Croatia:'🇭🇷',Czechia:'🇨🇿',Estonia:'🇪🇪',Finland:'🇫🇮',France:'🇫🇷',Germany:'🇩🇪',Greece:'🇬🇷','Hong Kong':'🇭🇰',Hungary:'🇭🇺',Ireland:'🇮🇪',Israel:'🇮🇱',Italy:'🇮🇹',Japan:'🇯🇵',Netherlands:'🇳🇱',Norway:'🇳🇴',Poland:'🇵🇱',Portugal:'🇵🇹',Romania:'🇷🇴',Slovenia:'🇸🇮','South Korea':'🇰🇷',Spain:'🇪🇸',Sweden:'🇸🇪',Switzerland:'🇨🇭',Taiwan:'🇹🇼',England:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',Scotland:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',Wales:'🏴󠁧󠁢󠁷󠁬󠁳󠁿',Iceland:'🇮🇸',Russia:'🇷🇺','United States':'🇺🇸'};
   const XMAS = /christ|xmas|weihnacht|advent|kerst|noël|noel|vánoč|winterdorp|natale|božić|striezel/i;
   function buildPicker() {
     const sel = $('pick');
