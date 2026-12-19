@@ -19,6 +19,8 @@
   let altTimer = 0, hls = null, hlsLoad = null;
 
   /* ---------- camera picker ---------- */
+  const FLAGS = {Austria:'🇦🇹',Belgium:'🇧🇪',Canada:'🇨🇦',Croatia:'🇭🇷',Czechia:'🇨🇿',Estonia:'🇪🇪',Finland:'🇫🇮',France:'🇫🇷',Germany:'🇩🇪',Greece:'🇬🇷','Hong Kong':'🇭🇰',Hungary:'🇭🇺',Ireland:'🇮🇪',Israel:'🇮🇱',Italy:'🇮🇹',Japan:'🇯🇵',Netherlands:'🇳🇱',Norway:'🇳🇴',Poland:'🇵🇱',Portugal:'🇵🇹',Romania:'🇷🇴',Slovenia:'🇸🇮','South Korea':'🇰🇷',Spain:'🇪🇸',Sweden:'🇸🇪',Switzerland:'🇨🇭',Taiwan:'🇹🇼','United Kingdom':'🇬🇧','United States':'🇺🇸'};
+  const XMAS = /christ|xmas|weihnacht|advent|kerst|noël|noel|vánoč|winterdorp|natale|božić|striezel/i;
   function buildPicker() {
     const sel = $('pick');
     sel.innerHTML = '';
@@ -29,10 +31,10 @@
     CAMS.forEach(c => (byCountry[c.country] = byCountry[c.country] || []).push(c));
     Object.keys(byCountry).sort((a, b) => a.localeCompare(b)).forEach(country => {
       const g = document.createElement('optgroup');
-      g.label = country;
+      g.label = (FLAGS[country] ? FLAGS[country] + ' ' : '') + country.toUpperCase() + ' (' + byCountry[country].length + ')';
       byCountry[country].sort((a, b) => (a.city + a.place).localeCompare(b.city + b.place)).forEach(c => {
         const o = document.createElement('option');
-        o.value = c.idx; o.textContent = c.place + ' · ' + c.city;
+        o.value = c.idx; o.textContent = (XMAS.test(c.place) ? '🎄 ' : '') + c.city + ' · ' + c.place;
         g.appendChild(o);
       });
       sel.appendChild(g);
@@ -59,6 +61,12 @@
   function step(d) {
     const o = ordered(); let p = o.indexOf(cur);
     for (let n = 0; n < o.length; n++) { p = (p + d + o.length) % o.length; if (!bad.has(o[p])) return show(o[p], true); }
+  }
+  // the next working camera in the list order (used when one is offline)
+  function nextIndex() {
+    const o = ordered(); let p = o.indexOf(cur);
+    for (let n = 0; n < o.length; n++) { p = (p + 1) % o.length; if (!bad.has(o[p]) && o[p] !== cur) return o[p]; }
+    return cur;
   }
   function randomCam() { show(randomIndex(), true); }
   $('prev').onclick = () => step(-1);
@@ -132,8 +140,8 @@
     bad.add(cur);
     try { const b = load('bad', {}); b[CAMS[cur].id] = Date.now(); store('bad', b); } catch (x) {}
     updateStat();
-    showMsg('This camera is offline right now. Switching to another…');
-    setTimeout(() => show(randomIndex(), false), 1200);
+    showMsg('This camera is offline right now. Moving on to the next one in the list…');
+    setTimeout(() => show(nextIndex(), false), 1200);
   }
 
   /* ---------- show a camera ---------- */

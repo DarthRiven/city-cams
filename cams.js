@@ -1,4 +1,4 @@
-/* Live public YouTube webcams, checked 16 Dec 2026: embeddable and live. Each belongs to its channel. */
+/* Live public YouTube webcams, checked 19 Dec 2026: embeddable and live. Each belongs to its channel. */
 window.CAMS = [
 {"id": "LAo1ww3zkkQ", "place": "Western Wall", "city": "Jerusalem", "country": "Israel", "lat": 31.7767, "lon": 35.2345, "tz": "Asia/Jerusalem", "channel": "EarthCam"},
 {"id": "hWcg3CuCEYA", "place": "Herald Square & Macy's", "city": "New York City", "country": "United States", "lat": 40.7549, "lon": -73.984, "tz": "America/New_York", "channel": "EarthCam"},
@@ -13,11 +13,11 @@ window.CAMS = [
 {"id": "WC3CkcTYCYY", "place": "Unirii Square Christmas Market", "city": "Cluj-Napoca", "country": "Romania", "lat": 46.7695, "lon": 23.5899, "tz": "Europe/Bucharest", "channel": "See Transylvania"},
 {"id": "8hgQsI1CfsY", "place": "Bran Castle (Dracula's Castle)", "city": "Bran", "country": "Romania", "lat": 45.5149, "lon": 25.3672, "tz": "Europe/Bucharest", "channel": "See Transylvania"},
 {"id": "VhVgZi2lGv0", "place": "Old Town panorama", "city": "Tallinn", "country": "Estonia", "lat": 59.437, "lon": 24.7454, "tz": "Europe/Tallinn", "channel": "360PANO"},
-{"id": "kvYMIaXclIE", "place": "St Nicholas Church, Malá Strana", "city": "Prague", "country": "Czech Republic", "lat": 50.0875, "lon": 14.4213, "tz": "Europe/Prague", "channel": "CamStreamer"},
+{"id": "kvYMIaXclIE", "place": "St Nicholas Church, Malá Strana", "city": "Prague", "country": "Czechia", "lat": 50.0875, "lon": 14.4213, "tz": "Europe/Prague", "channel": "CamStreamer"},
 {"id": "VAS9A0LRGHA", "place": "Marienplatz & New Town Hall", "city": "Munich", "country": "Germany", "lat": 48.1374, "lon": 11.5755, "tz": "Europe/Berlin", "channel": "LUDWIG BECK"},
-{"id": "UkoqCxne5Y8", "place": "Zelný trh (Cabbage Market)", "city": "Brno", "country": "Czech Republic", "lat": 49.1915, "lon": 16.6085, "tz": "Europe/Prague", "channel": "Brno Stred"},
-{"id": "tkLvwpkKzRU", "place": "Royal Christmas Market, Great Square", "city": "Hradec Králové", "country": "Czech Republic", "lat": 50.2092, "lon": 15.8328, "tz": "Europe/Prague", "channel": "hkfree org"},
-{"id": "CSAcxQA2shE", "place": "Náměstí Míru Christmas market", "city": "Zlín", "country": "Czech Republic", "lat": 49.2265, "lon": 17.6707, "tz": "Europe/Prague", "channel": "Síť21"},
+{"id": "UkoqCxne5Y8", "place": "Zelný trh (Cabbage Market)", "city": "Brno", "country": "Czechia", "lat": 49.1915, "lon": 16.6085, "tz": "Europe/Prague", "channel": "Brno Stred"},
+{"id": "tkLvwpkKzRU", "place": "Royal Christmas Market, Great Square", "city": "Hradec Králové", "country": "Czechia", "lat": 50.2092, "lon": 15.8328, "tz": "Europe/Prague", "channel": "hkfree org"},
+{"id": "CSAcxQA2shE", "place": "Náměstí Míru Christmas market", "city": "Zlín", "country": "Czechia", "lat": 49.2265, "lon": 17.6707, "tz": "Europe/Prague", "channel": "Síť21"},
 {"id": "LfY3ThzoXlw", "place": "Santa Claus Village", "city": "Rovaniemi", "country": "Finland", "lat": 66.5436, "lon": 25.8473, "tz": "Europe/Helsinki", "channel": "City of Rovaniemi"},
 {"id": "LabzuAeEzcc", "place": "Christkindlmarkt, Marktplatz", "city": "Berchtesgaden", "country": "Germany", "lat": 47.6316, "lon": 13.0018, "tz": "Europe/Berlin", "channel": "TONI_TIME"},
 {"id": "huYIgYbYQgM", "place": "Bryant Park Winter Village & rink", "city": "New York City", "country": "United States", "lat": 40.7549, "lon": -73.984, "tz": "America/New_York", "channel": "Bryant Park NYC"},
@@ -41,7 +41,7 @@ window.CAMS = [
 {"id": "at-hallstatt-markt", "type": "img", "src": "https://webcam.hallstatt.net/hallstatt_2_640.jpg", "by": "hallstatt.net", "place": "Lakeside church and old village", "city": "Hallstatt", "country": "Austria", "lat": 47.5622, "lon": 13.6493, "tz": "Europe/Vienna"},
 {"id": "at-innsbruck-inn", "type": "img", "src": "https://panodata.panomax.com/cams/1953/preview_og.jpg", "page": "https://innsbruck.panomax.com/markthalle/", "by": "Panomax / Innsbruck Markthalle", "place": "Colourful houses on the Inn", "city": "Innsbruck", "country": "Austria", "lat": 47.269, "lon": 11.3925, "tz": "Europe/Vienna", "every": 120},
 {"id": "UvdF145Lf2I", "place": "City and Inn valley from the Seegrube", "city": "Innsbruck", "country": "Austria", "lat": 47.305, "lon": 11.379, "tz": "Europe/Vienna", "channel": "feratel"},
-{"id": "at-vienna-burgtheater", "type": "img", "src": "https://www.wien.gv.at/webcam-rturm/rturm3.jpeg", "page": "https://www.wien.gv.at/webcam/rathausturm/", "by": "City of Vienna", "place": "Burgtheater from the City Hall tower", "city": "Vienna", "country": "Austria", "lat": 48.2104, "lon": 16.3612, "tz": "Europe/Vienna"},
+{"id": "at-vienna-burgtheater", "type": "img", "src": "https://www.wien.gv.at/webcam-rturm/rturm3.jpeg", "page": "https://www.wien.gv.at/webcam/rathausturm/", "by": "City of Vienna", "place": "Christkindlmarkt on Rathausplatz and the Burgtheater", "city": "Vienna", "country": "Austria", "lat": 48.2104, "lon": 16.3612, "tz": "Europe/Vienna"},
 {"id": "at-vienna-volksgarten", "type": "img", "src": "https://www.wien.gv.at/webcam-rturm/rturm5.jpeg", "page": "https://www.wien.gv.at/webcam/rathausturm/", "by": "City of Vienna", "place": "Volksgarten and the Theseus Temple", "city": "Vienna", "country": "Austria", "lat": 48.2086, "lon": 16.3618, "tz": "Europe/Vienna"},
 {"id": "dqJOWhicqHM", "place": "Lake Zell from Thumersbach", "city": "Zell am See", "country": "Austria", "lat": 47.329, "lon": 12.813, "tz": "Europe/Vienna", "channel": "Zell am See Panorama"},
 {"id": "LwihxyJ4V20", "place": "Zero Point, Levi", "city": "Levi", "country": "Finland", "lat": 67.804, "lon": 24.81, "tz": "Europe/Helsinki", "channel": "Levi Ski Resort"},
@@ -113,5 +113,14 @@ window.CAMS = [
 {"id": "Sv9hcJ3k5h4", "place": "Lake Kawaguchi & Mt Fuji from Panorama Ropeway", "city": "Fujikawaguchiko", "country": "Japan", "lat": 35.5039, "lon": 138.768, "tz": "Asia/Tokyo", "channel": "UTYテレビ山梨"},
 {"id": "wPCrbAjyl6U", "place": "Boston Common Christmas lights", "city": "Boston", "country": "United States", "lat": 42.3601, "lon": -71.0589, "tz": "America/New_York", "channel": "Third Polar Arch"},
 {"id": "3I_cIS24AfY", "place": "Boston Harbor", "city": "Boston", "country": "United States", "lat": 42.3601, "lon": -71.0589, "tz": "America/New_York", "channel": "Boston and Maine Live"},
-{"id": "VsuSbXPN93o", "place": "Market Square, historic downtown", "city": "Newburyport", "country": "United States", "lat": 42.8126, "lon": -70.8773, "tz": "America/New_York", "channel": "Newburyport.com"}
+{"id": "VsuSbXPN93o", "place": "Market Square, historic downtown", "city": "Newburyport", "country": "United States", "lat": 42.8126, "lon": -70.8773, "tz": "America/New_York", "channel": "Newburyport.com"},
+{"id": "N-E1eKgJ0sY", "place": "Christmas lights on the old town Marktplatz", "city": "Bad Wildungen", "country": "Germany", "lat": 51.1196, "lon": 9.1216, "tz": "Europe/Berlin", "channel": "Stadt Bad Wildungen"},
+{"id": "Woi-fQ2bG98", "place": "Winterdorp Christmas market", "city": "Oudenaarde", "country": "Belgium", "lat": 50.8447, "lon": 3.6044, "tz": "Europe/Brussels", "channel": "Stad Oudenaarde"},
+{"id": "FxCMM7fhw_E", "place": "Christmas lights at San Rocco", "city": "Livigno", "country": "Italy", "lat": 46.5385, "lon": 10.1352, "tz": "Europe/Rome", "channel": "Italian Digital Landscapes"},
+{"id": "iSbn8x3IUhs", "place": "Seafront promenade and Christmas tree", "city": "Rogoznica", "country": "Croatia", "lat": 43.5303, "lon": 15.9667, "tz": "Europe/Zagreb", "channel": "Croatia - Live panorama view"},
+{"id": "mpwfjhmyEzw", "place": "Christmas market on the town square", "city": "Lanškroun", "country": "Czechia", "lat": 49.9118, "lon": 16.6119, "tz": "Europe/Prague", "channel": "Nordic Telecom Lanškroun"},
+{"id": "oAiAR1YtWTI", "place": "Christmas tree on the Great Square", "city": "Kroměříž", "country": "Czechia", "lat": 49.2979, "lon": 17.3929, "tz": "Europe/Prague", "channel": "Město Kroměříž"},
+{"id": "l9pMis73iJU", "place": "Christmas tree on Masarykovo Square", "city": "Pelhřimov", "country": "Czechia", "lat": 49.4313, "lon": 15.2233, "tz": "Europe/Prague", "channel": "Pelhřimov online"},
+{"id": "bspq1OGRfLo", "place": "Christmas lights on Náměstí Svobody", "city": "Mohelnice", "country": "Czechia", "lat": 49.7768, "lon": 16.9195, "tz": "Europe/Prague", "channel": "Město Mohelnice"},
+{"id": "-Huu1iNTpfk", "place": "Town centre Christmas lights", "city": "Kranjska Gora", "country": "Slovenia", "lat": 46.4846, "lon": 13.7857, "tz": "Europe/Ljubljana", "channel": "Kranjska Gora"}
 ];

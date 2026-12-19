@@ -1,7 +1,0 @@
-<!doctype html><meta charset=utf-8><title>g2</title>
-<style>body{margin:0;background:#111;color:#eee;font:11px sans-serif;display:flex;flex-wrap:wrap}figure{margin:2px;width:285px}img{width:285px;height:160px;object-fit:cover;display:block}</style><body><script>
-const ids='owUceog99lo RR_bvFBoM2s huTfRXMDFTk N-E1eKgJ0sY _ZVjGIdbsgA -U1QfhrBff8 IRqboacDNFg Woi-fQ2bG98 9YhK1NlW-P8 4LXclnG5lng FxCMM7fhw_E iSbn8x3IUhs mpwfjhmyEzw oAiAR1YtWTI K3MQ5-Q9oWg l9pMis73iJU -ITtIF0sxRs mIUkh-9BFUQ bspq1OGRfLo -Huu1iNTpfk Ng_Foyqf8z8 soohPVFUHss'.split(' ');
-ids.forEach(v=>{const f=document.createElement('figure');const i=new Image();i.src='https://i.ytimg.com/vi/'+v+'/mqdefault_live.jpg?t='+Date.now();const c=document.createElement('div');c.textContent=v;f.append(i,c);document.body.append(f);
- const m=new Image();m.onload=()=>c.textContent+=' hd'+m.naturalWidth;m.src='https://i.ytimg.com/vi/'+v+'/maxresdefault_live.jpg?t='+Date.now();
- fetch('https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+v).then(r=>r.status==200?r.json().then(j=>c.textContent+=' OK '+j.title.slice(0,40)):c.textContent+=' '+r.status)});
-</script>
