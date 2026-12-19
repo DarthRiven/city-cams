@@ -415,8 +415,13 @@
   $('big').onclick = () => tv() ? exitTV() : enterTV();
   /* full screen on its own: hides the browser's bars, keeps the current layout */
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
-  if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) $('fs').hidden = true;
+  const canFS = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
   $('fs').onclick = () => {
+    if (!canFS) {
+      // in-app browsers (and iPhone Safari) do not allow pages to go full screen
+      showMsg("This browser doesn't let pages go full screen. Open the page in Chrome, or on iPhone tap Share and Add to Home Screen.", 'OK', hideMsg);
+      return;
+    }
     const el = document.documentElement;
     try {
       if (fsEl()) { if (document.exitFullscreen) document.exitFullscreen(); else document.webkitExitFullscreen(); }
