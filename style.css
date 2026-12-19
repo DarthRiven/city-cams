@@ -112,9 +112,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   body:not(.tv) .brand{font-size:18px}
   body:not(.tv) .brand svg{width:26px;height:26px}
   body:not(.tv) .ctrls{width:100%;justify-content:space-between;gap:6px}
-  body:not(.tv) .ctrls .sel:first-child{flex:1 1 100%}
   body:not(.tv) .ctrls .sel:first-child select{width:100%;max-width:none}
-  body:not(.tv) .tour select{max-width:150px}
+  body:not(.tv) .ctrls{row-gap:3px}
+  body:not(.tv) .ctrls>*{order:3}
+  body:not(.tv) .ctrls .sel:first-child{order:0;flex:1 1 0;min-width:0}
+  body:not(.tv) #fs,body:not(.tv) #big{order:1}
+  body:not(.tv) .ctrls::before{content:"";order:2;flex-basis:100%;height:0}
+  body:not(.tv) .ctrls .tour{flex:1 1 0;min-width:0}
+  body:not(.tv) .tour select{width:100%;max-width:none}
   body:not(.tv) #big span{display:none}
   body:not(.tv) #stage{top:var(--toph,128px);bottom:auto;height:56.25vw}
   body:not(.tv) #veil{display:none}
