@@ -513,6 +513,21 @@
     else if (k === 'ArrowUp' || k === 'ArrowDown') { if (hidden) { poke(); $('mplay').focus(); e.preventDefault(); } }
   });
 
+  /* ---------- info box drawer: slide the box off to the left, or pull it back ---------- */
+  function setDrawer(hide) {
+    body.classList.toggle('infohide', hide);
+    $('drawer').setAttribute('aria-expanded', String(!hide));
+    $('drawer').setAttribute('aria-label', hide ? 'Show the info box' : 'Hide the info box');
+    store('infohide', hide);
+  }
+  setDrawer(!!load('infohide', false));
+  $('drawer').addEventListener('click', e => { e.stopPropagation(); setDrawer(!body.classList.contains('infohide')); });
+  document.addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'select' || tag === 'input' || document.querySelector('.sheet:not([hidden])')) return;
+    if (e.key === 'i' || e.key === 'I') setDrawer(!body.classList.contains('infohide'));
+  });
+
   /* ---------- video sizing: fill the screen on TV, fit width on phone ---------- */
   function layout() {
     // big picture is drawn for 1920x1080 (1080x1920 upright) and scaled to the screen
