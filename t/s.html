@@ -1,6 +1,0 @@
-<!doctype html><meta charset=utf-8><title>s</title><body style="background:#111;color:#eee;font:13px sans-serif"><pre id=o></pre><img id=i width=480><script>
-const o=document.getElementById('o');const log=s=>o.textContent+=s+'\n';
-document.getElementById('i').src='https://g0.ipcamlive.com/player/snapshot.php?alias=residenzplatz&t='+Date.now();
-['https://ipcamlive.com/player/getcamerastreamstate.php?alias=residenzplatz','https://g0.ipcamlive.com/player/getcamerastreamstate.php?alias=residenzplatz'].forEach(u=>
-fetch(u+'&_='+Date.now()).then(r=>r.text()).then(t=>log(u+' -> '+t.slice(0,400))).catch(e=>log(u+' ERR '+e)));
-</script>
