@@ -210,14 +210,19 @@
       altTimer = setInterval(grab, (c.every || 60) * 1000);
       watchdog = setTimeout(() => { if (first && cur === me) fail('image timeout'); }, 20000);
     } else {
+      // an ipcamlive camera by its alias: its stream address changes, so ask for the current one each time,
+      // and show its live photo if the stream can't be had
+      const photo = () => { if (cur !== me) return; $('livel').textContent = 'Live photo'; showAlt(Object.assign({}, c, { type: 'img', src: 'https://g0.ipcamlive.com/player/snapshot.php?alias=' + encodeURIComponent(c.alias), every: 20 })); };
+      const bail = why => { if (cur !== me) return; if (c.alias) photo(); else fail(why); };
+      const startVideo = src => {
       const v = document.createElement('video');
       v.muted = true; v.autoplay = true; v.playsInline = true;
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       box.appendChild(v);
       v.addEventListener('playing', () => { if (cur === me) altOK(); });
-      v.addEventListener('error', () => { if (cur === me) fail('video'); });
+      v.addEventListener('error', () => bail('video'));
       const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-      if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = c.src; go(); }
+      if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = src; go(); }
       else {
         hlsLoad = hlsLoad || new Promise((ok, no) => {
           const sc = document.createElement('script');
@@ -226,18 +231,30 @@
         });
         hlsLoad.then(() => {
           if (cur !== me) return;
-          if (!window.Hls || !Hls.isSupported()) return fail('no hls');
+          if (!window.Hls || !Hls.isSupported()) return bail('no hls');
           hls = new Hls({ lowLatencyMode: false, backBufferLength: 30 });
-          hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal && cur === me) fail('hls ' + d.details); });
-          hls.loadSource(c.src); hls.attachMedia(v);
+          hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) bail('hls ' + d.details); });
+          hls.loadSource(src); hls.attachMedia(v);
           hls.on(Hls.Events.MANIFEST_PARSED, go);
-        }, () => { hlsLoad = null; if (cur === me) fail('no hls'); });
+        }, () => { hlsLoad = null; bail('no hls'); });
       }
       watchdog = setTimeout(() => {
         if (cur !== me || !v.paused) return;
         showMsg('Tap below to start this camera.', 'Start camera', () => { hideMsg(); go(); });
-        watchdog = setTimeout(() => { if (cur === me && v.paused) fail('stuck'); }, 20000);
+        watchdog = setTimeout(() => { if (cur === me && v.paused) bail('stuck'); }, 20000);
       }, 15000);
+      };
+      if (c.alias) {
+        fetch('https://ipcamlive.com/player/getcamerastreamstate.php?alias=' + encodeURIComponent(c.alias) + '&_=' + Date.now())
+          .then(r => r.json())
+          .then(j => {
+            if (cur !== me) return;
+            const d = j && j.details;
+            if (!d || d.streamavailable !== '1' || !d.streamid || !d.address) throw new Error('no stream');
+            startVideo(String(d.address).replace(/^http:/, 'https:').replace(/\/?$/, '/') + 'streams/' + d.streamid + '/stream.m3u8');
+          })
+          .catch(photo);
+      } else startVideo(c.src);
     }
   }
 
